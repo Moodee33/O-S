@@ -1,312 +1,453 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Muhammad Maina Garba — Video Ads, Beats & Hausa AI Work</title>
-  <meta name="description" content="Portfolio of Muhammad Maina Garba: prompt-led video generation, video ads, image and character concepts, beats and instrumentals, Hausa-language AI training and data annotation, and tech support. Based in Nigeria, available remotely.">
-  <meta name="theme-color" content="#0b0b10">
-  <meta property="og:title" content="Muhammad Maina Garba — Portfolio">
-  <meta property="og:description" content="Video ads, beats, Hausa AI work, and tech support. Based in Nigeria, available remotely worldwide.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MOODEE — Muhammad Maina Garba</title>
+  <meta name="description" content="Muhammad Maina Garba makes short films, video ads, beats and strange little worlds. Hausa and English. Nigeria to everywhere.">
+  <meta name="theme-color" content="#050208">
+  <meta property="og:title" content="MOODEE — Muhammad Maina Garba">
+  <meta property="og:description" content="Films, beats and strange little worlds. Come get lost for a minute.">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/posters/midnight-breakout-car-stunt.jpg">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <!-- Reusable alien-head logo -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="alienSkin" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#3b1d7a"/>
+        <stop offset=".52" stop-color="#140a2e"/>
+        <stop offset="1" stop-color="#052e1b"/>
+      </linearGradient>
+      <linearGradient id="alienEdge" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#a78bfa"/>
+        <stop offset=".55" stop-color="#7c3aed"/>
+        <stop offset="1" stop-color="#39ff88"/>
+      </linearGradient>
+      <radialGradient id="alienEye" cx=".5" cy=".45" r=".65">
+        <stop offset="0" stop-color="#123524"/>
+        <stop offset=".7" stop-color="#050510"/>
+        <stop offset="1" stop-color="#000"/>
+      </radialGradient>
+      <symbol id="alien-head" viewBox="0 0 200 220">
+        <path d="M100 8c45 0 73 40 66 88-6 48-34 93-66 116C68 189 40 144 34 96 27 48 55 8 100 8Z"
+              fill="url(#alienSkin)" stroke="url(#alienEdge)" stroke-width="3.5"/>
+        <path d="M52 44c14-16 30-24 48-24" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M100 30l10 15-10 15-10-15Z" fill="#39ff88" opacity=".95"/>
+        <path d="M40 98c19-22 45-21 56 1-18 14-41 14-56-1Z" fill="url(#alienEye)" stroke="#39ff88" stroke-width="3"/>
+        <path d="M160 98c-19-22-45-21-56 1 18 14 41 14 56-1Z" fill="url(#alienEye)" stroke="#39ff88" stroke-width="3"/>
+        <circle cx="70" cy="97" r="6.5" fill="#39ff88"/>
+        <circle cx="130" cy="97" r="6.5" fill="#39ff88"/>
+        <circle cx="72" cy="94" r="2" fill="#eafff2"/>
+        <circle cx="132" cy="94" r="2" fill="#eafff2"/>
+        <path d="M100 118v22" stroke="rgba(167,139,250,.55)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M82 164c11 7 25 7 36 0" fill="none" stroke="#a78bfa" stroke-width="4" stroke-linecap="round"/>
+        <path d="M46 132l14 8M154 132l-14 8" stroke="rgba(57,255,136,.5)" stroke-width="3" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
 
-  <header class="site-header">
-    <a class="logo" href="#top" aria-label="Muhammad Maina Garba home">MMG<span>.</span></a>
-    <div class="header-actions">
-      <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">◐</button>
-      <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">☰</button>
-    </div>
-    <nav class="site-nav" id="siteNav" aria-label="Main navigation">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="aurora aurora-a" aria-hidden="true"></div>
+  <div class="aurora aurora-b" aria-hidden="true"></div>
+  <div class="grid-floor" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <a class="brand magnetic" href="#top" aria-label="MOODEE home">
+      <span class="brand-logo"><svg viewBox="0 0 200 220" aria-hidden="true"><use href="#alien-head"/></svg></span>
+      <span class="brand-word">MOODEE<small>MUHAMMAD MAINA GARBA</small></span>
+    </a>
+    <nav class="site-nav" id="siteNav" aria-label="Main">
       <a href="#work">Work</a>
       <a href="#beats">Beats</a>
-      <a href="#services">Services</a>
-      <a href="#process">Process</a>
+      <a href="#craft">Craft</a>
       <a href="#about">About</a>
-      <a href="#contact" class="nav-cta">Hire me</a>
+      <a class="nav-cta" href="#contact">Say hello <span aria-hidden="true">↗</span></a>
     </nav>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
   </header>
 
   <main id="main">
-    <section class="hero" id="top">
-      <div class="hero-copy reveal">
-        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Nigeria · Available remotely worldwide</p>
-        <h1>Video ads, beats &amp; Hausa AI work — <span class="gradient-text">made to be remembered.</span></h1>
-        <p class="hero-sub">I’m Muhammad Maina Garba, a Computer Science graduate fluent in Hausa and English. I prompt and generate cinematic videos, product visuals, characters, and instrumentals—then refine and edit them into polished content. I also help train and evaluate AI in Hausa.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#work">See my work</a>
-          <a class="btn btn-ghost" href="#contact">Start a project</a>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top" data-section="hero">
+      <div class="hero-copy">
+        <p class="eyebrow reveal"><span class="pulse-dot"></span> SIGNAL FOUND · NIGERIA → EVERYWHERE</p>
+        <h1 class="hero-title">
+          <span class="line reveal">I make things</span>
+          <span class="line reveal">people <em class="outline-word">stop</em></span>
+          <span class="line reveal"><span class="gradient-word">scrolling</span> for.</span>
+        </h1>
+        <p class="hero-sub reveal">
+          I’m Muhammad — films, beats, and strange little worlds.
+          I have a soft spot for aliens, neon cities, and ideas that refuse to sit still.
+          Stay a while. Poke around. Everything here reacts.
+        </p>
+        <div class="hero-actions reveal">
+          <a class="btn btn-primary magnetic" href="#work">Enter the work <span aria-hidden="true">↓</span></a>
+          <button class="btn btn-ghost magnetic" id="heroPlayBeat" type="button">
+            <span class="mini-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Play a beat
+          </button>
         </div>
-        <ul class="hero-tags" aria-label="Main skills">
-          <li>Prompting</li>
-          <li>Video Generation</li>
-          <li>Image Generation</li>
-          <li>Video Ads</li>
-          <li>Beat Making</li>
-          <li>Hausa AI Training</li>
-          <li>Data Annotation</li>
-          <li>Tech Support</li>
+        <ul class="hero-signals reveal" aria-label="Quick facts">
+          <li><strong data-count="4">0</strong><span>short films</span></li>
+          <li><strong data-count="3">0</strong><span>beats inside</span></li>
+          <li><strong>2</strong><span>languages · Hausa + English</span></li>
+          <li><strong>∞</strong><span>alien energy</span></li>
         </ul>
-        <dl class="hero-stats">
-          <div><dt>4</dt><dd>service tracks</dd></div>
-          <div><dt>2</dt><dd>fluent languages</dd></div>
-          <div><dt>Remote</dt><dd>worldwide</dd></div>
-        </dl>
       </div>
 
-      <div class="hero-visual reveal" id="heroVisual" aria-hidden="true">
-        <div class="visual-card visual-main">
-          <img class="visual-photo" src="assets/posters/midnight-breakout-car-stunt.jpg" alt="">
-          <div class="visual-top"><span>FEATURED WORK</span><span>▶</span></div>
-          <div class="visual-title">Prompt.<br>Generate.<br>Refine.</div>
-          <div class="equalizer"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="hero-stage reveal" id="heroStage">
+        <div class="orbit orbit-1" aria-hidden="true"></div>
+        <div class="orbit orbit-2" aria-hidden="true"></div>
+        <div class="orbit orbit-3" aria-hidden="true"></div>
+
+        <div class="hero-alien" id="heroAlien" title="He sees you.">
+          <svg viewBox="0 0 200 220" role="img" aria-label="Glowing alien head logo">
+            <defs>
+              <linearGradient id="heroSkin" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#46249b"/>
+                <stop offset=".52" stop-color="#160b36"/>
+                <stop offset="1" stop-color="#06351f"/>
+              </linearGradient>
+              <linearGradient id="heroEdge" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#c4b5fd"/>
+                <stop offset=".55" stop-color="#8b5cf6"/>
+                <stop offset="1" stop-color="#39ff88"/>
+              </linearGradient>
+              <radialGradient id="heroEye" cx=".5" cy=".42" r=".68">
+                <stop offset="0" stop-color="#17452e"/>
+                <stop offset=".68" stop-color="#050510"/>
+                <stop offset="1" stop-color="#000"/>
+              </radialGradient>
+            </defs>
+            <path d="M100 8c45 0 73 40 66 88-6 48-34 93-66 116C68 189 40 144 34 96 27 48 55 8 100 8Z"
+                  fill="url(#heroSkin)" stroke="url(#heroEdge)" stroke-width="3.5"/>
+            <path d="M52 44c14-16 30-24 48-24" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="3" stroke-linecap="round"/>
+            <path class="forehead-gem" d="M100 30l10 15-10 15-10-15Z" fill="#39ff88"/>
+            <g class="alien-eyes">
+              <path d="M40 98c19-22 45-21 56 1-18 14-41 14-56-1Z" fill="url(#heroEye)" stroke="#39ff88" stroke-width="3"/>
+              <path d="M160 98c-19-22-45-21-56 1 18 14 41 14 56-1Z" fill="url(#heroEye)" stroke="#39ff88" stroke-width="3"/>
+              <g id="alienPupils">
+                <circle cx="70" cy="97" r="7" fill="#39ff88"/>
+                <circle cx="130" cy="97" r="7" fill="#39ff88"/>
+                <circle cx="72.5" cy="94" r="2.2" fill="#eafff2"/>
+                <circle cx="132.5" cy="94" r="2.2" fill="#eafff2"/>
+              </g>
+            </g>
+            <path d="M100 118v22" stroke="rgba(167,139,250,.55)" stroke-width="3" stroke-linecap="round"/>
+            <path d="M82 164c11 7 25 7 36 0" fill="none" stroke="#a78bfa" stroke-width="4" stroke-linecap="round"/>
+            <path d="M46 132l14 8M154 132l-14 8" stroke="rgba(57,255,136,.5)" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <span class="alien-shadow" aria-hidden="true"></span>
         </div>
-        <div class="visual-chip chip-one">Video Ads</div>
-        <div class="visual-chip chip-two">Hausa + English</div>
-        <div class="visual-chip chip-three">Beats &amp; Hooks</div>
+
+        <button class="hero-film tilt" id="heroFilm" type="button" aria-label="Watch Midnight Breakout with sound">
+          <video autoplay muted loop playsinline preload="metadata"
+                 poster="assets/posters/midnight-breakout-car-stunt.jpg"
+                 src="assets/videos/midnight-breakout-car-stunt.mp4"></video>
+          <span class="hero-film-shade"></span>
+          <span class="hero-film-meta">
+            <small>FEATURED TRANSMISSION</small>
+            <strong>Midnight Breakout</strong>
+            <span class="watch-chip">▶ Watch with sound</span>
+          </span>
+        </button>
+
+        <a class="hero-card-mini tilt" href="#work" aria-label="See the Alien Sneakers concept in the work archive">
+          <img src="assets/images/alien-sneakers-product-concept.jpg" alt="Alien Sneakers product concept">
+          <span>ALIEN SNEAKERS ↗</span>
+        </a>
+
+        <span class="orbit-chip chip-a">FILM</span>
+        <span class="orbit-chip chip-b">SOUND</span>
+        <span class="orbit-chip chip-c">HAUSA</span>
+        <span class="orbit-chip chip-d">👽 ENERGY</span>
       </div>
+
+      <a class="scroll-cue" href="#work" aria-label="Scroll to work"><span></span>scroll</a>
     </section>
 
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
-        <span>VIDEO ADS ✦ BEATS ✦ HAUSA AI ✦ CHARACTER DESIGN ✦ TECH SUPPORT ✦ </span>
-        <span>VIDEO ADS ✦ BEATS ✦ HAUSA AI ✦ CHARACTER DESIGN ✦ TECH SUPPORT ✦ </span>
+        <span>VIDEO ADS ✦ SHORT FILMS ✦ BEATS ✦ HAUSA ✦ CHARACTER WORLDS ✦ STRANGE IDEAS ✦ MOODEE TECH ✦&nbsp;</span>
+        <span>VIDEO ADS ✦ SHORT FILMS ✦ BEATS ✦ HAUSA ✦ CHARACTER WORLDS ✦ STRANGE IDEAS ✦ MOODEE TECH ✦&nbsp;</span>
       </div>
     </div>
 
-    <section id="work" class="section">
+    <!-- ============ WORK ============ -->
+    <section class="section" id="work" data-section="work">
       <div class="section-head reveal">
-        <p class="section-kicker">Portfolio</p>
-        <h2>Selected work</h2>
-        <p>Prompting, scene generation, character consistency, editing, and sound — handled end to end.</p>
+        <p class="eyebrow">01 · THE ARCHIVE</p>
+        <h2>Transmissions<br><span class="gradient-word">received.</span></h2>
+        <p class="section-sub">Four films. Two concepts. No filler.
+          Hover to preview, tap to watch properly. The cards lean toward you — they’re friendly.</p>
       </div>
 
-      <div class="work-toolbar reveal">
-        <div class="filters" role="group" aria-label="Filter work">
-          <button class="filter-btn active" type="button" data-filter="all">All</button>
-          <button class="filter-btn" type="button" data-filter="video">Video Ads</button>
-          <button class="filter-btn" type="button" data-filter="image">Images &amp; Characters</button>
-          <button class="filter-btn" type="button" data-filter="beat">Beats</button>
+      <div class="work-controls reveal">
+        <div class="filter-pills" role="group" aria-label="Filter work">
+          <button class="pill is-active" data-filter="all" type="button">Everything</button>
+          <button class="pill" data-filter="video" type="button">Films</button>
+          <button class="pill" data-filter="image" type="button">Concepts</button>
         </div>
-        <div class="work-controls">
-          <label class="search-box">
-            <span class="sr-only">Search work</span>
-            <input id="workSearch" type="search" placeholder="Search work…" autocomplete="off">
-          </label>
-          <label class="sort-box">
-            <span class="sr-only">Sort work</span>
-            <select id="workSort">
-              <option value="featured">Featured first</option>
-              <option value="newest">Newest first</option>
-              <option value="title">Title A–Z</option>
-            </select>
-          </label>
-        </div>
+        <label class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input id="workSearch" type="search" placeholder="Search the archive… try “alien”" autocomplete="off">
+        </label>
+        <label class="sort-box">
+          <span>Sort</span>
+          <select id="workSort">
+            <option value="featured">Featured first</option>
+            <option value="title">Title A–Z</option>
+            <option value="type">Films first</option>
+          </select>
+        </label>
       </div>
 
-      <div class="work-grid" id="workGrid" aria-live="polite"></div>
-      <div class="empty-state" id="emptyState" hidden>
-        <h3>No matching work yet</h3>
-        <p>Try another search or category.</p>
-        <button class="btn btn-ghost" id="resetWork" type="button">Reset filters</button>
+      <div class="work-grid" id="workGrid"></div>
+      <div class="empty-state" id="workEmpty" hidden>
+        <svg viewBox="0 0 200 220" aria-hidden="true"><use href="#alien-head"/></svg>
+        <p>No signal on that frequency.</p>
+        <button class="btn btn-ghost" id="workReset" type="button">Reset the archive</button>
       </div>
     </section>
 
-    <section id="beats" class="section alt">
+    <!-- ============ BEATS ============ -->
+    <section class="section" id="beats" data-section="beats">
       <div class="section-head reveal">
-        <p class="section-kicker">Listen</p>
-        <h2>Beats &amp; instrumentals</h2>
-        <p>Original instrumentals and musical hooks. Press play to hear 60-second previews.</p>
+        <p class="eyebrow">02 · SOUND</p>
+        <h2>Beats from<br><span class="gradient-word">the mothership.</span></h2>
+        <p class="section-sub">Sixty-second previews. Full instrumentals stay in the vault until we talk.
+          Press play and watch the room react.</p>
       </div>
 
-      <div class="player reveal">
+      <div class="player reveal" id="player">
         <div class="player-main">
-          <div class="disc" id="disc" aria-hidden="true"><span>MMG</span></div>
+          <div class="disc-wrap">
+            <img class="disc" id="discCover" src="assets/covers/tunnel-vision.jpg" alt="">
+            <span class="disc-hole" aria-hidden="true"></span>
+            <span class="disc-ring" aria-hidden="true"></span>
+          </div>
           <div class="player-info">
-            <span class="player-label">Now playing</span>
-            <strong id="nowPlaying">Select a beat</strong>
-            <span id="nowPlayingStyle">Instrumentals &amp; musical hooks</span>
+            <p class="now-label"><span class="pulse-dot"></span> NOW PLAYING</p>
+            <h3 id="nowTitle">Tunnel Vision</h3>
+            <p id="nowStyle">Instrumental · 60-second preview</p>
+            <p class="now-desc" id="nowDesc">Locked in. Driving. No exits.</p>
+            <canvas id="visualizer" width="640" height="96" aria-hidden="true"></canvas>
+            <div class="seek-row">
+              <span id="currentTime">0:00</span>
+              <input id="seekBar" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek">
+              <span id="duration">0:00</span>
+            </div>
+            <div class="player-controls">
+              <button class="ctrl" id="prevTrack" type="button" aria-label="Previous beat">⏮</button>
+              <button class="ctrl ctrl-play" id="playPause" type="button" aria-label="Play or pause">
+                <span id="playIcon">▶</span>
+              </button>
+              <button class="ctrl" id="nextTrack" type="button" aria-label="Next beat">⏭</button>
+              <label class="volume">
+                <span aria-hidden="true">🔊</span>
+                <input id="volumeBar" type="range" min="0" max="1" step="0.01" value="0.9" aria-label="Volume">
+              </label>
+            </div>
           </div>
         </div>
-
-        <div class="progress-row">
-          <span id="currentTime">0:00</span>
-          <input id="seekBar" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek through track" disabled>
-          <span id="duration">0:00</span>
-        </div>
-
-        <div class="player-controls">
-          <button class="control-btn" id="prevTrack" type="button" aria-label="Previous track" disabled>⏮</button>
-          <button class="control-btn play-btn" id="playPause" type="button" aria-label="Play or pause" disabled>▶</button>
-          <button class="control-btn" id="nextTrack" type="button" aria-label="Next track" disabled>⏭</button>
-          <label class="volume-control">
-            <span aria-hidden="true">🔊</span>
-            <span class="sr-only">Volume</span>
-            <input id="volumeBar" type="range" min="0" max="1" value="0.85" step="0.01">
-          </label>
-        </div>
-
+        <ol class="playlist" id="playlist"></ol>
         <audio id="audioPlayer" preload="metadata"></audio>
-        <ul class="track-list" id="trackList"></ul>
-        <p class="player-note" id="playerNote">Beat samples will appear here once they are added to the portfolio.</p>
       </div>
     </section>
 
-    <section id="services" class="section">
+    <!-- ============ CRAFT ============ -->
+    <section class="section" id="craft" data-section="craft">
       <div class="section-head reveal">
-        <p class="section-kicker">Services</p>
-        <h2>What I can do for you</h2>
-        <p>Clear deliverables, careful revisions, and communication in Hausa or English.</p>
+        <p class="eyebrow">03 · CRAFT</p>
+        <h2>What I can<br><span class="gradient-word">do for you.</span></h2>
+        <p class="section-sub">Short version. The work above is the long version.</p>
       </div>
-      <div class="services-grid">
-        <article class="service-card reveal">
-          <div class="service-icon" aria-hidden="true">▶</div>
-          <h3>Prompting, Video Generation &amp; Ads</h3>
-          <p>I prompt, generate, and refine videos and images from brief to final delivery.</p>
-          <ul>
-            <li>Prompt design, hook, script, and storyboard</li>
-            <li>Video and image generation</li>
-            <li>Character and product consistency</li>
-            <li>Editing, captions, and finishing</li>
-            <li>Music, voiceover direction, and captions</li>
-            <li>Platform-ready formats</li>
-          </ul>
-        </article>
-        <article class="service-card reveal">
-          <div class="service-icon" aria-hidden="true">Aa</div>
-          <h3>Hausa AI Training &amp; Annotation</h3>
-          <p>Language data checked for meaning, not just words.</p>
-          <ul>
-            <li>Transcription and translation</li>
-            <li>Text, audio, and video annotation</li>
-            <li>Prompt and response evaluation</li>
-            <li>Fluency and cultural review</li>
-          </ul>
-        </article>
-        <article class="service-card reveal">
-          <div class="service-icon" aria-hidden="true">♫</div>
-          <h3>Beats &amp; Musical Hooks</h3>
-          <p>Original instrumentals shaped around your mood and reference.</p>
-          <ul>
-            <li>Trap, drill, melodic, and hip-hop</li>
-            <li>Funk and Afro styles</li>
-            <li>Short hooks for singing ads</li>
-            <li>Creator and artist instrumentals</li>
-          </ul>
-        </article>
-        <article class="service-card reveal">
-          <div class="service-icon" aria-hidden="true">⌘</div>
-          <h3>Tech Support</h3>
-          <p>Practical computer help explained in plain language through Moodee Tech.</p>
-          <ul>
-            <li>PC maintenance</li>
-            <li>Windows and software installation</li>
-            <li>Driver setup</li>
-            <li>Virus removal</li>
-          </ul>
-        </article>
-      </div>
-    </section>
 
-    <section id="process" class="section alt">
-      <div class="section-head reveal">
-        <p class="section-kicker">Process</p>
-        <h2>How working together looks</h2>
+      <div class="craft-grid">
+        <article class="craft-card craft-wide tilt reveal">
+          <span class="craft-num">01</span>
+          <h3>Film &amp; video ads</h3>
+          <p>Hook first. Story fast. A product, a character, a feeling — cut for the feed
+             and finished like it matters. Concept, shots, edit, captions, sound: handled.</p>
+          <ul class="tag-row"><li>Short ads</li><li>Character films</li><li>Fashion films</li><li>Social cuts</li></ul>
+        </article>
+
+        <article class="craft-card tilt reveal">
+          <span class="craft-num">02</span>
+          <h3>Prompting &amp; visual direction</h3>
+          <p>Yes — I’m good at prompting. But the prompt is only the spark.
+             Taste, timing, consistency and stubborn refinement are what make the final frame land.</p>
+          <ul class="tag-row"><li>Scene direction</li><li>Character consistency</li><li>Product visuals</li></ul>
+        </article>
+
+        <article class="craft-card tilt reveal">
+          <span class="craft-num">03</span>
+          <h3>Beats &amp; sound</h3>
+          <p>Trap, drill, melodic, hip-hop, funk, Afro. Instrumentals with a pulse —
+             and short musical hooks when an ad needs to sing.</p>
+          <ul class="tag-row"><li>Instrumentals</li><li>Ad hooks</li><li>Sound direction</li></ul>
+        </article>
+
+        <article class="craft-card tilt reveal">
+          <span class="craft-num">04</span>
+          <h3>Hausa language work</h3>
+          <p>Fluent Hausa and English. Transcription, translation, review and evaluation —
+             the kind of language detail machines still get wrong and humans catch.</p>
+          <ul class="tag-row"><li>Transcription</li><li>Translation</li><li>Evaluation</li></ul>
+        </article>
+
+        <article class="craft-card tilt reveal">
+          <span class="craft-num">05</span>
+          <h3>Moodee Tech</h3>
+          <p>PC maintenance, Windows and software installation, driver setup, virus removal.
+             Plain language, fixed properly, confirmed working before I leave.</p>
+          <ul class="tag-row"><li>PC care</li><li>Setup</li><li>Troubleshooting</li></ul>
+        </article>
       </div>
-      <ol class="process-grid">
-        <li class="reveal"><span>01</span><h3>Brief</h3><p>You share the product, audience, goal, deadline, and any references.</p></li>
-        <li class="reveal"><span>02</span><h3>Direction</h3><p>I confirm the concept, script or style, deliverables, and timeline.</p></li>
-        <li class="reveal"><span>03</span><h3>Create &amp; revise</h3><p>I produce the work, check consistency and quality, then refine it with your feedback.</p></li>
-        <li class="reveal"><span>04</span><h3>Deliver</h3><p>You receive final files in the formats agreed for your platform or project.</p></li>
+
+      <ol class="process reveal" aria-label="How I work">
+        <li><strong>Spark</strong><span>You bring the brief, product or wild idea.</span></li>
+        <li><strong>Shape</strong><span>I build the hook, shots and sound around it.</span></li>
+        <li><strong>Sharpen</strong><span>Refine until nothing looks accidental.</span></li>
+        <li><strong>Ship</strong><span>Final files, ready for the feed.</span></li>
       </ol>
     </section>
 
-    <section id="about" class="section">
+    <!-- ============ ABOUT ============ -->
+    <section class="section about" id="about" data-section="about">
+      <div class="about-alien" aria-hidden="true">
+        <svg viewBox="0 0 200 220"><use href="#alien-head"/></svg>
+      </div>
       <div class="section-head reveal">
-        <p class="section-kicker">About</p>
-        <h2>Creative work with a technical mind</h2>
+        <p class="eyebrow">04 · THE HUMAN</p>
+        <h2>Not from another planet.<br><span class="gradient-word">Just allergic to ordinary.</span></h2>
       </div>
-      <div class="about-grid reveal">
-        <p>I’m a 2026 B.Sc. Computer Science graduate of Federal University of Kashere, Nigeria. My independent projects combine detailed prompting, video and image generation, design, editing, and music production, with careful revision to fix errors and keep characters and products consistent across shots.</p>
-        <p>Alongside creative work, I run Moodee Tech, a computer services business. I bring the same attention to detail to Hausa language data work: following guidelines closely, checking meaning rather than just words, and flagging edge cases instead of guessing.</p>
-      </div>
-      <div class="cv-actions reveal">
-        <a class="btn btn-primary" href="assets/cv-creative.pdf" download>Download creative CV</a>
-        <a class="btn btn-ghost" href="assets/cv-hausa-ai.pdf" download>Download Hausa AI CV</a>
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <p>
+            I’m Muhammad Maina Garba, a Computer Science graduate from Nigeria who fell for aliens,
+            neon cities and characters with glowing emblems — then started building worlds around them.
+          </p>
+          <p>
+            By day I run <strong>Moodee Tech</strong>, fixing computers and explaining problems in plain language.
+            The rest of the time I’m directing short films, cooking beats, and checking Hausa the way
+            only a fluent speaker can. Different crafts, same habit: notice the detail everyone else missed.
+          </p>
+          <p>
+            If your project needs to look like everyone else’s, I’m probably not your guy.
+            If it needs to be remembered — pull up a chair.
+          </p>
+          <div class="about-actions">
+            <a class="btn btn-primary magnetic" href="assets/cv-creative.pdf" download>Creative CV ↓</a>
+            <a class="btn btn-ghost magnetic" href="assets/cv-hausa-ai.pdf" download>Hausa CV ↓</a>
+          </div>
+        </div>
+        <ul class="fact-list reveal">
+          <li><span>Base</span><strong>Nigeria · works remotely</strong></li>
+          <li><span>Languages</span><strong>Hausa · English</strong></li>
+          <li><span>Degree</span><strong>B.Sc. Computer Science, 2026</strong></li>
+          <li><span>School</span><strong>Federal University of Kashere</strong></li>
+          <li><span>Studio</span><strong>Moodee Tech</strong></li>
+          <li><span>Obsession</span><strong>Aliens, obviously 👽</strong></li>
+        </ul>
       </div>
     </section>
 
-    <section id="contact" class="section alt">
-      <div class="contact-layout">
-        <div class="section-head reveal">
-          <p class="section-kicker">Contact</p>
-          <h2>Let’s work together</h2>
-          <p>Tell me about your product, project, or role. I reply by email.</p>
-          <div class="contact-links">
-            <a href="mailto:muhammadgmaina@gmail.com">muhammadgmaina@gmail.com</a>
-            <a href="tel:+2349012109991">+234 901 210 9991</a>
-            <a href="https://wa.me/2349012109991" target="_blank" rel="noopener">Message on WhatsApp</a>
-            <button class="text-btn" id="copyEmail" type="button">Copy email address</button>
-          </div>
-        </div>
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact" data-section="contact">
+      <div class="contact-alien reveal" aria-hidden="true">
+        <svg viewBox="0 0 200 220"><use href="#alien-head"/></svg>
+      </div>
+      <p class="eyebrow reveal">05 · OPEN CHANNEL</p>
+      <h2 class="contact-title reveal">Got a product, a song,<br><span class="gradient-word">or a wild idea?</span></h2>
+      <p class="section-sub reveal">Send the brief. I’ll reply like a human, not a template.</p>
 
+      <div class="contact-grid">
         <form class="contact-form reveal" id="contactForm">
-          <label>Your name
-            <input type="text" name="name" required autocomplete="name" placeholder="Your full name">
+          <label>
+            <span>Your name</span>
+            <input name="name" type="text" placeholder="Who’s transmitting?" autocomplete="name">
           </label>
-          <label>Your email
-            <input type="email" name="email" required autocomplete="email" placeholder="you@example.com">
-          </label>
-          <label>What do you need?
-            <select name="service">
-              <option>Video ad / creative content</option>
-              <option>Hausa AI training / annotation</option>
+          <label>
+            <span>What are we making?</span>
+            <select name="kind">
+              <option>Video ad / short film</option>
               <option>Beat / instrumental</option>
+              <option>Product or character visuals</option>
+              <option>Hausa language work</option>
               <option>Tech support</option>
-              <option>Full-time / contract role</option>
-              <option>Something else</option>
+              <option>Something stranger</option>
             </select>
           </label>
-          <div class="form-row">
-            <label>Timeline
-              <input type="text" name="timeline" placeholder="e.g. within 2 weeks">
-            </label>
-            <label>Budget / pay range
-              <input type="text" name="budget" placeholder="Optional">
-            </label>
-          </div>
-          <label>Message
-            <textarea name="message" rows="5" required placeholder="Brief, deadline, budget or role details…"></textarea>
+          <label>
+            <span>The idea</span>
+            <textarea name="message" rows="4" placeholder="Tell me the wild version. We can tame it later."></textarea>
           </label>
-          <button class="btn btn-primary" type="submit">Send via email</button>
-          <p class="form-note">This opens your email app with the message ready to send. No information is stored by this website.</p>
+          <button class="btn btn-primary magnetic" type="submit">Send transmission ↗</button>
+          <small>Opens your email app, addressed to me. Nothing is stored here.</small>
         </form>
+
+        <div class="contact-direct reveal">
+          <a class="direct-card tilt" href="mailto:muhammadgmaina@gmail.com">
+            <small>EMAIL</small>
+            <strong>muhammadgmaina@gmail.com</strong>
+            <span>Tap to write ↗</span>
+          </a>
+          <button class="direct-card tilt" id="copyEmail" type="button">
+            <small>COPY EMAIL</small>
+            <strong>One tap, clipboard loaded</strong>
+            <span id="copyState">Copy ⧉</span>
+          </button>
+          <a class="direct-card tilt" href="https://wa.me/2349012109991" target="_blank" rel="noopener">
+            <small>WHATSAPP</small>
+            <strong>+234 901 210 9991</strong>
+            <span>Fastest reply ↗</span>
+          </a>
+          <div class="direct-card direct-note">
+            <small>RESPONSE STYLE</small>
+            <strong>Clear, honest, no robot voice.</strong>
+            <span>If I can’t do it well, I’ll say so.</span>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>© <span id="year"></span> Muhammad Maina Garba · Nigeria · Hausa &amp; English</p>
-    <a href="#top">Back to top ↑</a>
+    <a class="brand" href="#top" aria-label="Back to top">
+      <span class="brand-logo"><svg viewBox="0 0 200 220" aria-hidden="true"><use href="#alien-head"/></svg></span>
+      <span class="brand-word">MOODEE<small>MUHAMMAD MAINA GARBA</small></span>
+    </a>
+    <p>Built under a Nigerian sky. Tuned for other worlds.</p>
+    <p class="footer-meta">© <span id="year"></span> Muhammad Maina Garba · <a href="#top">Back to the surface ↑</a></p>
   </footer>
 
+  <!-- Lightbox -->
   <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
-    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close preview">✕</button>
-    <button class="lightbox-nav prev" id="lightboxPrev" type="button" aria-label="Previous item">‹</button>
-    <div class="lightbox-content">
-      <div class="lightbox-body" id="lightboxBody"></div>
-      <h3 id="lightboxTitle"></h3>
-      <p class="lightbox-caption" id="lightboxCaption"></p>
-    </div>
-    <button class="lightbox-nav next" id="lightboxNext" type="button" aria-label="Next item">›</button>
+    <div class="lightbox-backdrop" data-close></div>
+    <figure class="lightbox-panel">
+      <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close">✕</button>
+      <div class="lightbox-media" id="lightboxMedia"></div>
+      <figcaption>
+        <small id="lightboxCategory"></small>
+        <h3 id="lightboxTitle"></h3>
+        <p id="lightboxDesc"></p>
+      </figcaption>
+    </figure>
   </div>
 
-  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="portfolio-data.js"></script>
   <script src="script.js"></script>
