@@ -57,7 +57,7 @@ window.PORTFOLIO_DATA = {
       id: "hood-dance",
       type: "video",
       title: "Hood Dance",
-      description: "Golden hour, a black sports car, and a masked dancer who clearly owns both. Pure scroll-stopper energy.",
+      description: "Golden hour, a black sports car, and a masked dancer who clearly owns both. Pure golden-hour energy.",
       src: "assets/videos/hood-dance-character-performance.mp4",
       poster: "assets/posters/hood-dance-character-performance.jpg",
       category: "Character film",
