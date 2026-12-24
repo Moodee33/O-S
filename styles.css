@@ -202,7 +202,7 @@ main,.site-footer{position:relative;z-index:2}
 }
 @keyframes alienFloat{0%,100%{margin-top:0}50%{margin-top:-18px}}
 @keyframes shadowPulse{0%,100%{transform:scaleX(1);opacity:.8}50%{transform:scaleX(.72);opacity:.45}}
-.alien-eyes{transform-origin:100px 98px;animation:blink 5.6s infinite}
+.alien-eyes{transform-origin:100px 102px;animation:blink 5.6s infinite}
 @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
 .forehead-gem{animation:gemPulse 2.6s ease-in-out infinite;transform-origin:100px 45px}
 @keyframes gemPulse{0%,100%{opacity:.75}50%{opacity:1;filter:drop-shadow(0 0 8px var(--alien))}}
@@ -625,4 +625,22 @@ input[type="range"]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;b
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none}
   .marquee-track{animation:none}
+}
+
+/* --- logo swap + QA fixes (2026-12-24) --- */
+.lightbox{padding:14px}
+.lightbox-panel{width:min(520px,calc(100vw - 28px));max-width:100%}
+.lightbox-media video,.lightbox-media img{max-width:100%}
+@media (max-width:920px){
+  .site-nav{
+    position:fixed;inset:0;z-index:72;flex-direction:column;justify-content:center;gap:30px;
+    background:rgba(4,1,12,.94);backdrop-filter:blur(20px);font-size:1.5rem;
+    opacity:0;pointer-events:none;transition:opacity .4s;
+  }
+  .site-nav.is-open{opacity:1;pointer-events:auto}
+  .nav-toggle{display:flex}
+}
+@media (max-width:480px){
+  .lightbox-panel figcaption{padding:18px 20px 22px}
+  .hero-signals{gap:16px}
 }

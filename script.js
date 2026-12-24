@@ -119,7 +119,7 @@
           var cx = a.left + a.width / 2, cy = a.top + a.height * 0.44;
           var dx = e.clientX - cx, dy = e.clientY - cy;
           var dist = Math.hypot(dx, dy) || 1;
-          var reach = Math.min(dist / 26, 7);
+          var reach = Math.min(dist / 16, 10);
           pupils.setAttribute("transform",
             "translate(" + (dx / dist * reach).toFixed(2) + " " + (dy / dist * reach * 0.75).toFixed(2) + ")");
         }
